@@ -2,7 +2,14 @@ defmodule WebSockAdapterTest do
   use ExUnit.Case, async: true
 
   test "upgrades Bandit connections and handles all options" do
-    opts = [compress: true, timeout: 1, max_frame_size: 2, fullsweep_after: 3, other: :ok]
+    opts = [
+      compress: true,
+      timeout: 1,
+      max_frame_size: 2,
+      fullsweep_after: 3,
+      shutdown_close: {1012, "server_restarting"},
+      other: :ok
+    ]
 
     %Plug.Conn{adapter: {Bandit.Adapter, adapter}} =
       %Plug.Conn{
@@ -25,7 +32,14 @@ defmodule WebSockAdapterTest do
   end
 
   test "upgrades Cowboy connections and handles all options" do
-    opts = [compress: true, timeout: 1, max_frame_size: 2, fullsweep_after: 3, other: :ok]
+    opts = [
+      compress: true,
+      timeout: 1,
+      max_frame_size: 2,
+      fullsweep_after: 3,
+      shutdown_close: 1012,
+      other: :ok
+    ]
 
     %Plug.Conn{adapter: {Plug.Cowboy.Conn, adapter}} =
       %Plug.Conn{adapter: {Plug.Cowboy.Conn, %{version: :"HTTP/1.1"}}}

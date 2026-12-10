@@ -19,6 +19,7 @@ defmodule WebSockAdapter do
           | {:max_heap_size, :erlang.max_heap_size()}
           | {:validate_utf8, boolean()}
           | {:active_n, integer()}
+          | {:shutdown_close, WebSock.close_detail()}
 
   @doc """
   Upgrades the provided `Plug.Conn` connection request to a `WebSock` connection using the
@@ -65,6 +66,10 @@ defmodule WebSockAdapter do
     This option does not apply to Websocket over HTTP/2
   * `deflate_options`: A keyword list of options to pass to the deflate library.
     See `Bandit` or `:cow_ws` documentation for more details
+  * `shutdown_close`: The `t:WebSock.close_detail/0` (such as `1001`, `1012`, or
+    `{1012, "server_restarting"}`) to send in the close frame when the local server shuts down
+    while the connection is still open, on servers that support it (such as `Bandit`). Defaults
+    to the server's default (`1000` in `Bandit` for backwards compatibility)
   """
   @spec upgrade(Plug.Conn.t(), WebSock.impl(), WebSock.state(), [connection_opt()]) ::
           Plug.Conn.t()
